@@ -4,7 +4,7 @@ project(MiniBacktester LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(backtest src/pnl.cpp src/simulator.cpp)
+add_library(backtest src/pnl.cpp src/simulator.cpp src/window_query.cpp)
 target_include_directories(backtest PUBLIC include)
 target_compile_options(backtest PUBLIC -Wall -Wextra)
 
@@ -12,9 +12,15 @@ add_executable(app src/main.cpp)
 target_link_libraries(app PRIVATE backtest)
 
 enable_testing()
+
 add_executable(test_pnl tests/test_pnl.cpp)
 target_link_libraries(test_pnl PRIVATE backtest)
 add_test(NAME pnl COMMAND test_pnl)
+
 add_executable(test_simulator tests/test_simulator.cpp)
 target_link_libraries(test_simulator PRIVATE backtest)
 add_test(NAME simulator COMMAND test_simulator)
+
+add_executable(test_window_query tests/test_window_query.cpp)
+target_link_libraries(test_window_query PRIVATE backtest)
+add_test(NAME window_query COMMAND test_window_query)

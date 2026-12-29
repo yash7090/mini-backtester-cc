@@ -1,0 +1,48 @@
+#include "window_query.hpp"
+
+std::vector<std::size_t> query_linear(std::span<const Event> events,
+                                      std::uint64_t start, std::uint64_t end) {
+  std::vector<std::size_t> result;
+  for (std::size_t i = 0; i < events.size(); i++) {
+    if (start <= events[i].ts_recv && events[i].ts_recv < end) {
+      result.push_back(i);
+    }
+  }
+  return result;
+}
+
+BlockIndex::BlockIndex(std::span<const Event> events, std::size_t block_size)
+    : events_(events) {
+  for (std::size_t i = 0; i < events_.size(); i += block_size) {
+    Block B;
+    B.first = i;
+    B.min_ts = UNDEF_TIMESTAMP;
+    B.max_ts = 0;
+    const std::size_t block_end = std::min(i + block_size, events_.size());
+    B.count = block_end - i;
+    for (std::size_t j = i; j < block_end; j++) {
+      if (events_[j].ts_recv == UNDEF_TIMESTAMP)
+        continue;
+      B.min_ts = std::min(B.min_ts, events_[j].ts_recv);
+      B.max_ts = std::max(B.max_ts, events_[j].ts_recv);
+    }
+
+    blocks_.push_back(B);
+  }
+}
+
+QueryResult BlockIndex::query(std::uint64_t start, std::uint64_t end) const {
+  QueryResult result;
+  for (const Block &B : blocks_) {
+    if (B.max_ts < start || B.min_ts >= end) {
+      continue;
+    }
+    result.blocks_scanned++;
+    for (std::size_t i = B.first; i < B.first + B.count; i++) {
+      if (start <= events_[i].ts_recv && events_[i].ts_recv < end) {
+        result.ordinals.push_back(i);
+      }
+    }
+  }
+  return result;
+}
