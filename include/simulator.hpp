@@ -1,11 +1,6 @@
 #pragma once
+#include "event.hpp"
 #include <cstdint>
-
-struct Event {
-  std::uint64_t ts_resc;
-  std::int64_t bid_px;
-  std::int64_t ask_px;
-};
 
 struct Params {
   std::int64_t buy_at;
