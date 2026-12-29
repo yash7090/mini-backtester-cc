@@ -1,6 +1,7 @@
 #include "window_query.hpp"
 #include <iostream>
 #include <random>
+#include <stdexcept>
 #include <vector>
 
 using Ordinals = std::vector<std::size_t>;
@@ -72,8 +73,20 @@ void test_random() {
   }
 }
 
+void test_zero_block_size() {
+  const auto events = make_events({1, 2, 3});
+  bool threw = false;
+  try {
+    BlockIndex index(events, 0);
+  } catch (const std::invalid_argument &) {
+    threw = true;
+  }
+  check(threw, "block skipping: rejects a block size of 0");
+}
+
 int main() {
   hand_example();
   test_random();
+  test_zero_block_size();
   return failures == 0 ? 0 : 1;
 }

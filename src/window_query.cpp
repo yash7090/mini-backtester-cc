@@ -1,4 +1,6 @@
 #include "window_query.hpp"
+#include <algorithm>
+#include <stdexcept>
 
 std::vector<std::size_t> query_linear(std::span<const Event> events,
                                       std::uint64_t start, std::uint64_t end) {
@@ -13,6 +15,9 @@ std::vector<std::size_t> query_linear(std::span<const Event> events,
 
 BlockIndex::BlockIndex(std::span<const Event> events, std::size_t block_size)
     : events_(events) {
+  if (block_size == 0) {
+    throw std::invalid_argument("block_size must be at least 1");
+  }
   for (std::size_t i = 0; i < events_.size(); i += block_size) {
     Block B;
     B.first = i;
