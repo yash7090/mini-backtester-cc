@@ -2,12 +2,12 @@
 
 A small C++20 backtester I built to learn the ideas behind a distributed backtesting system.
 
-# What it does
+## What it does
 - **Simulator:** runs a buy/sell threshold strategy one event at a time. Orders fill on the next event, buying at the ask and selling at the bid.
 - **Time-window queries:** finds events in `[start, end)` and skips blocks using their min and max timestamps. Checked against a linear scan on 10,000 random cases.
 - **Parallel sweep:** runs many strategy variants on worker threads fed by a bounded queue. Every result matches the same variant run alone.
 
-# Build and test
+## Build and test
 ```
 cmake -S . -B build
 cmake --build build
@@ -15,7 +15,7 @@ ctest --test-dir build --output-on-failure
 ```
 Needs CMake 3.25+ and a C++20 compiler.
 
-# Timings
+## Timings
 1,000 variants, synthetic events, release build, on Intel(R) Core(TM) i7-14650HX with 24 hardware threads under WSL.
 
 200,000 events per variant, median of 5 runs:
@@ -37,8 +37,8 @@ Smaller jobs gain less from threads:
 
 My best explanation is queue overhead: locking and waking threads costs about the same per job, so it matters more when jobs are small.
 
-# Limits
+## Limits
 One share per order, one strategy, no fees, and all data in memory.
 
-# What I would add next
+## What I would add next
 Reading events from a compressed binary file, and pausing and resuming a run.
