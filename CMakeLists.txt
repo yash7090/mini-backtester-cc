@@ -4,7 +4,7 @@ project(MiniBacktester LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(backtest src/pnl.cpp src/simulator.cpp src/window_query.cpp)
+add_library(backtest src/pnl.cpp src/simulator.cpp src/window_query.cpp src/sweep.cpp)
 target_include_directories(backtest PUBLIC include)
 target_compile_options(backtest PUBLIC -Wall -Wextra)
 
@@ -32,3 +32,8 @@ add_executable(test_bounded_queue tests/test_bounded_queue.cpp)
 target_link_libraries(test_bounded_queue PRIVATE backtest)
 add_test(NAME bounded_queue COMMAND test_bounded_queue)
 set_tests_properties(bounded_queue PROPERTIES TIMEOUT 20)
+
+add_executable(test_sweep tests/test_sweep.cpp)
+target_link_libraries(test_sweep PRIVATE backtest)
+add_test(NAME sweep COMMAND test_sweep)
+set_tests_properties(sweep PROPERTIES TIMEOUT 60)
