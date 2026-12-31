@@ -19,20 +19,20 @@ BlockIndex::BlockIndex(std::span<const Event> events, std::size_t block_size)
     throw std::invalid_argument("block_size must be at least 1");
   }
   for (std::size_t i = 0; i < events_.size(); i += block_size) {
-    Block B;
-    B.first = i;
-    B.min_ts = UNDEF_TIMESTAMP;
-    B.max_ts = 0;
+    Block block;
+    block.first = i;
+    block.min_ts = UNDEF_TIMESTAMP;
+    block.max_ts = 0;
     const std::size_t block_end = std::min(i + block_size, events_.size());
-    B.count = block_end - i;
+    block.count = block_end - i;
     for (std::size_t j = i; j < block_end; j++) {
       if (events_[j].ts_recv == UNDEF_TIMESTAMP)
         continue;
-      B.min_ts = std::min(B.min_ts, events_[j].ts_recv);
-      B.max_ts = std::max(B.max_ts, events_[j].ts_recv);
+      block.min_ts = std::min(block.min_ts, events_[j].ts_recv);
+      block.max_ts = std::max(block.max_ts, events_[j].ts_recv);
     }
 
-    blocks_.push_back(B);
+    blocks_.push_back(block);
   }
 }
 

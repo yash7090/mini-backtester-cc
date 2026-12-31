@@ -1,6 +1,6 @@
 #include "simulator.hpp"
 
-Simulator::Simulator(int64_t cash, Params params)
+Simulator::Simulator(std::int64_t cash, Params params)
     : cash_(cash), params_(params) {}
 
 void Simulator::on_event(const Event &event) {

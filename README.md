@@ -42,3 +42,6 @@ One share per order, one strategy, no fees, and all data in memory.
 
 ## What I would add next
 Reading events from a compressed binary file, and pausing and resuming a run.
+
+## AI help
+I wrote the code in `src/` and `include/`. Reviewed them from an AI assistant. It also wrote most of the tests. I ran the tests and timings myself.
