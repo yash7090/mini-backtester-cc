@@ -8,6 +8,9 @@ add_library(backtest src/pnl.cpp src/simulator.cpp src/window_query.cpp)
 target_include_directories(backtest PUBLIC include)
 target_compile_options(backtest PUBLIC -Wall -Wextra)
 
+find_package(Threads REQUIRED)
+target_link_libraries(backtest PUBLIC Threads::Threads)
+
 add_executable(app src/main.cpp)
 target_link_libraries(app PRIVATE backtest)
 
@@ -24,3 +27,8 @@ add_test(NAME simulator COMMAND test_simulator)
 add_executable(test_window_query tests/test_window_query.cpp)
 target_link_libraries(test_window_query PRIVATE backtest)
 add_test(NAME window_query COMMAND test_window_query)
+
+add_executable(test_bounded_queue tests/test_bounded_queue.cpp)
+target_link_libraries(test_bounded_queue PRIVATE backtest)
+add_test(NAME bounded_queue COMMAND test_bounded_queue)
+set_tests_properties(bounded_queue PROPERTIES TIMEOUT 20)
