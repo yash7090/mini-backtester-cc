@@ -2,3 +2,4 @@ build/
 build-asan/
 .vscode/
 build-tsan/
+build-release/
