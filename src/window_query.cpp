@@ -38,12 +38,12 @@ BlockIndex::BlockIndex(std::span<const Event> events, std::size_t block_size)
 
 QueryResult BlockIndex::query(std::uint64_t start, std::uint64_t end) const {
   QueryResult result;
-  for (const Block &B : blocks_) {
-    if (B.max_ts < start || B.min_ts >= end) {
+  for (const Block &block : blocks_) {
+    if (block.max_ts < start || block.min_ts >= end) {
       continue;
     }
     result.blocks_scanned++;
-    for (std::size_t i = B.first; i < B.first + B.count; i++) {
+    for (std::size_t i = block.first; i < block.first + block.count; i++) {
       if (start <= events_[i].ts_recv && events_[i].ts_recv < end) {
         result.ordinals.push_back(i);
       }
